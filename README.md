@@ -27,7 +27,7 @@ If your description leaves out something that matters, it asks up to three short
 
 ### Option 1: any AI assistant
 
-1. Open [`Prompt or Application Advisor - LLM Prompt.md`](Prompt%20or%20Application%20Advisor%20-%20LLM%20Prompt.md).
+1. Open [`Prompt.md`](Prompt.md).
 2. Copy everything below the horizontal line.
 3. Paste it into the assistant of your choice. It can go in as a system prompt, custom instructions, project instructions or your first message.
 4. Describe the tool you have in mind.
@@ -54,22 +54,22 @@ Keep the launcher in the same folder as the prompt file. You need the [Claude de
 
 ## Changing the advisor
 
-The advisor's instructions all live in the prompt file. Edit its criteria, output format or examples there. The first message Claude receives is in `first-message.txt`, which you can also edit. The launchers read both files each time they open, so you don't need to rebuild anything.
+Everything about the advisor lives in `Prompt.md`: how it opens the conversation, its criteria, its output format and its examples. The launchers only point Claude at that file. They read it each time they open, so you don't need to rebuild anything after editing it.
 
 ## Use the launcher for your own prompt
 
 The launcher isn't tied to this advisor. It works with any prompt:
 
-1. Put your prompt in a folder, either as `PROMPT.md` or as the only `.md` file there besides `README.md`.
+1. Put your prompt in a folder, either as `Prompt.md` or as the only `.md` file there besides `README.md`.
 2. Copy the launcher into that folder: `Ask the Advisor.app` on Mac, `Ask the Advisor.bat` on Windows.
 3. Rename the launcher to suit your prompt, for example "Review My Proposal". The name is shown in its messages.
-4. Optionally, add a `first-message.txt` with the exact first message you want. Without one, the launcher sends a standard message: read the prompt file, follow everything below its horizontal line (or the whole file if it has none), change no files, then begin as the instructions say.
+4. Optionally, add a `first-message.txt` with the exact first message you want. Without one, the launcher sends a standard message: read the prompt file, follow everything below its horizontal line (or the whole file if it has none), change no files, then begin as the instructions say, or, if they don't say how to begin, briefly say what it can help with and ask how to start.
 
-Double-clicking the launcher then opens a new Claude session for your prompt.
+Double-clicking the launcher then opens a new Claude session for your prompt. It's best to keep everything, including how the conversation should open, in the prompt file itself, as this advisor does. That way the prompt works the same way when it's pasted into any other AI assistant.
 
 How it picks the prompt file:
 
-- If the folder has a `PROMPT.md`, it uses that.
+- If the folder has a `Prompt.md` (any capitalization, so `PROMPT.md` works too), it uses that.
 - Otherwise, if there is exactly one other `.md` file besides `README.md`, it uses that.
 - If there are none, or several, it explains what to do and opens nothing.
 
@@ -85,8 +85,7 @@ bash launcher/build.sh "Review My Proposal"
 
 | File | What it is |
 |---|---|
-| `Prompt or Application Advisor - LLM Prompt.md` | The advisor prompt, for any AI assistant. |
-| `first-message.txt` | The first message the launchers type into Claude for this advisor. |
+| `Prompt.md` | The advisor prompt, for any AI assistant. |
 | `Ask the Advisor.app` | Mac launcher for the Claude desktop app. It works with any prompt. |
 | `Ask the Advisor.bat` | Windows launcher for the Claude desktop app. It works with any prompt. |
 | `launcher/open-prompt.sh` | What the Mac launcher runs. It finds the prompt and the first message, then builds the `claude://code/new` link that opens Claude. |
@@ -102,7 +101,7 @@ They use the Claude desktop app's link format, `claude://code/new?folder=â€¦&q=â
 ## Status
 
 - The prompt has been written but not yet tried across many tools or with different AI assistants.
-- The Mac launcher was tested with a stand-in for opening the link. That test checked how it picks the prompt file (`PROMPT.md`, a single `.md` file, none, several, a name with accents), the custom and standard first messages, and the link's encoding. Nobody has double-clicked it yet.
+- The Mac launcher was tested with a stand-in for opening the link. That test checked how it picks the prompt file (`Prompt.md` in any capitalization, a single `.md` file, none, several, a name with accents), the standard and custom first messages, and the link's encoding. Nobody has double-clicked it yet.
 - The Windows launcher has not been tested on Windows.
 
 Feedback and examples of tools where the advice was right or wrong are welcome.

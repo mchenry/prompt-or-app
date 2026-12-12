@@ -1,1 +1,0 @@
-Please act as the Prompt or Application Advisor. Read "Prompt or Application Advisor - LLM Prompt.md" in this folder and follow everything below its horizontal line as your instructions for this conversation. Don't change any files here. Then ask me to describe the tool I have in mind.

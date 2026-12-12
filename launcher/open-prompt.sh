@@ -5,8 +5,8 @@
 #
 #   launcher/open-prompt.sh [FOLDER]     (FOLDER defaults to the folder above this script)
 #
-# Which prompt file: PROMPT.md if there is one; otherwise the only .md file in the folder that isn't
-# README.md. (Only the folder itself is searched, not subfolders.)
+# Which prompt file: Prompt.md if there is one (any capitalization, e.g. PROMPT.md); otherwise the
+# only .md file in the folder that isn't README.md. (Only the folder itself is searched, not subfolders.)
 # The first message: the text of first-message.txt if the folder has one; otherwise a standard
 # message asking Claude to read the prompt file, follow it, and change no files.
 #
@@ -29,22 +29,23 @@ enc() {
   printf '%s' "$out"
 }
 
-# Find the prompt file.
-if [ -f "$folder/PROMPT.md" ]; then
-  prompt_file="PROMPT.md"
-else
-  shopt -s nullglob nocaseglob
-  candidates=()
-  for f in "$folder"/*.md; do
-    b="$(basename "$f")"
-    [ "$(printf '%s' "$b" | tr '[:upper:]' '[:lower:]')" = "readme.md" ] && continue
-    candidates+=("$b")
-  done
+# Find the prompt file, keeping its real capitalization for the message.
+shopt -s nullglob nocaseglob
+prompt_file=""
+candidates=()
+for f in "$folder"/*.md; do
+  b="$(basename "$f")"
+  lower="$(printf '%s' "$b" | tr '[:upper:]' '[:lower:]')"
+  [ "$lower" = "prompt.md" ] && prompt_file="$b"
+  [ "$lower" = "readme.md" ] && continue
+  candidates+=("$b")
+done
+if [ -z "$prompt_file" ]; then
   if [ ${#candidates[@]} -eq 0 ]; then
-    echo "There's no prompt file next to this launcher. Put it in a folder with your prompt, saved as PROMPT.md (or as the only .md file besides README.md)." >&2
+    echo "There's no prompt file next to this launcher. Put it in a folder with your prompt, saved as Prompt.md (or as the only .md file besides README.md)." >&2
     exit 4
   elif [ ${#candidates[@]} -gt 1 ]; then
-    echo "This folder has several .md files, so it isn't clear which one is the prompt. Name the prompt PROMPT.md." >&2
+    echo "This folder has several .md files, so it isn't clear which one is the prompt. Name the prompt Prompt.md." >&2
     exit 5
   fi
   prompt_file="${candidates[0]}"
@@ -56,7 +57,8 @@ if [ -f "$folder/first-message.txt" ]; then
 else
   message="Please read \"$prompt_file\" in this folder. If it has a horizontal line, follow everything \
 below that line as your instructions for this conversation; if not, follow the whole file. \
-Don't change any files here. Then begin as those instructions say."
+Don't change any files here. Then begin as those instructions say; if they don't say how to begin, \
+tell me briefly what you can help with and ask me how to start."
 fi
 
 # Is the Claude desktop app installed? (open -Ra finds an app without launching it.)
