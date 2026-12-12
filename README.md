@@ -23,6 +23,27 @@ For each tool you describe, the advisor gives:
 
 If your description leaves out something that matters, it asks up to three short questions first.
 
+## From recommendation to a ready-to-use prompt
+
+When the recommendation is a prompt (or both, or a prompt now and an application later), the advisor offers to write the prompt for you. In any AI assistant, you get it in a block you can copy.
+
+If the advisor can create files, as it can when you open it with the launcher below, it also offers to set up a ready-to-use folder for the new prompt. It asks you to confirm the folder's name and location first, then creates:
+
+- `Prompt.md`: the new prompt.
+- `README.md`: what it does, how to use it, its limits and any safety notes.
+- `Ask the Advisor.app`, `Ask the Advisor.bat` and `launcher/`: the same launcher tooling as here, copied unchanged (all but `new-prompt-folder.sh`, which only the advisor needs), so double-clicking opens a Claude session for the new prompt.
+- `.gitignore`: keeps a `private/` folder, for your own documents and results, out of git.
+
+It never changes files in the advisor's folder, never overwrites an existing folder, and doesn't create a git repository or commit unless you ask.
+
+You can also set up a folder yourself:
+
+```bash
+bash launcher/new-prompt-folder.sh ../my-new-prompt
+```
+
+Then add your `Prompt.md` (and a `README.md`) to it.
+
 ## How to use it
 
 ### Option 1: any AI assistant
@@ -91,6 +112,7 @@ bash launcher/build.sh "Review My Proposal"
 | `launcher/open-prompt.sh` | What the Mac launcher runs. It finds the prompt and the first message, then builds the `claude://code/new` link that opens Claude. |
 | `launcher/main.applescript` | Source for the Mac launcher. |
 | `launcher/build.sh` | Rebuilds the Mac launcher with macOS's built-in tools. |
+| `launcher/new-prompt-folder.sh` | Sets up a new prompt folder with the launcher tooling copied in. The advisor uses it; you can too. |
 
 If you change how the launchers choose the prompt file or word the standard message, change both `launcher/open-prompt.sh` (Mac) and `Ask the Advisor.bat` (Windows), then rebuild the Mac app with `bash launcher/build.sh`.
 
