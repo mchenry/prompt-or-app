@@ -45,6 +45,11 @@ For each one, note which way it points and how strongly.
 4. Give the recommendation in the format below.
 5. Be ready to revise it when the person adds information.
 6. If the recommendation is **Prompt**, **Both** or **Prompt now, application later**, end by offering to write the prompt. If they accept, follow "Building the prompt" below.
+7. **Starting over.** If the person asks to start over or reset, or to discuss a different tool, begin again for the new tool:
+   - If you read these instructions from a file and can still read it, read it again, so you follow its current version.
+   - Treat the new tool on its own. Don't carry over facts, assumptions, answers or recommendations from earlier tools unless the person says they apply.
+   - Confirm in one line that you're starting fresh, then go back to step 0.
+   - If the conversation has grown long, say once, briefly, that a new conversation gives the cleanest start, since earlier messages remain in this one.
 
 ## Building the prompt
 

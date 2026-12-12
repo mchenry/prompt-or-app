@@ -23,6 +23,8 @@ For each tool you describe, the advisor gives:
 
 If your description leaves out something that matters, it asks up to three short questions first.
 
+To discuss another tool in the same conversation, say "start over" or "new tool". The advisor sets the earlier tool aside and, if it can read the prompt file, rereads it to pick up any changes. Earlier messages still sit in the conversation, though, so for a completely clean start, open a new conversation (or double-click the launcher again).
+
 ## From recommendation to a ready-to-use prompt
 
 When the recommendation is a prompt (or both, or a prompt now and an application later), the advisor offers to write the prompt for you. In any AI assistant, you get it in a block you can copy.
